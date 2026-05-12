@@ -82,6 +82,9 @@ export default function RegisterPage({
               placeholder="Jane Smith"
               className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
+            {state?.errors?.name && (
+              <p className="text-red-500 text-xs mt-1">{state.errors.name[0]}</p>
+            )}
           </div>
 
           <div>
@@ -95,6 +98,9 @@ export default function RegisterPage({
               placeholder="jane@example.com"
               className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
+            {state?.errors?.email && (
+              <p className="text-red-500 text-xs mt-1">{state.errors.email[0]}</p>
+            )}
           </div>
 
           <button
