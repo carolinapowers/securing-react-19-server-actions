@@ -1,6 +1,7 @@
 'use server'
 
 import { z } from 'zod'
+import { getServerSession } from '@/lib/auth'
 import { saveRegistration } from '@/lib/data'
 import type { RegistrationState } from '@/types'
 
@@ -14,6 +15,11 @@ export async function registerForEvent(
   _prevState: RegistrationState,
   formData: FormData,
 ): Promise<RegistrationState> {
+  const session = await getServerSession()
+  if (!session) {
+    return { error: 'Unauthorized' }
+  }
+
   const raw = Object.fromEntries(formData)
   const result = registrationSchema.safeParse(raw)
 
